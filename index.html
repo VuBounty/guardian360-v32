@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14121f">
+<meta name="description" content="GUARDIAN 360 — read-only, evidence-first wallet and contract intelligence. No wallet connection required for scanning.">
+<title>GUARDIAN 360 — Universal Blockchain Intelligence</title>
+<script src="theme_v32.js?v=32rc3-7139a9d"></script>
+<link rel="stylesheet" href="styles.css?v=261live">
+<link rel="stylesheet" href="visual_v26.css?v=261live">
+<link rel="stylesheet" href="premium_v26.css?v=262live">
+<link rel="stylesheet" href="universal_v3.css?v=32rc3-7139a9d">
+<script src="config.js?v=32rc3-7139a9d" defer></script>
+<script src="app.js?v=32rc3-7139a9d" defer></script>
+<!-- Transaction-capable revoke.js is NEVER loaded in this read-only V2.6 live read-only. -->
+
+<script src="readability.js?v=261live" defer></script>
+</head>
+<body>
+<div class="topline" aria-hidden="true"></div>
+<aside class="g360-sidebar" aria-label="Workspace navigation">
+  <a href="#top" class="side-brand" aria-label="Guardian 360 home"><span class="side-emblem" aria-hidden="true">G<span>◇</span></span><span><strong>Guardian<span>360</span></strong><small>WALLET &amp; CONTRACT</small></span></a>
+  <div class="side-group-label">WORKSPACE</div>
+  <nav class="side-nav" aria-label="Workspace sections">
+    <a href="#scanForm" class="side-link" data-side-nav="scan"><span class="side-icon" aria-hidden="true">⌕</span>New security scan</a>
+    <button type="button" class="side-link selected" data-sidebar-tab="assets"><span class="side-icon" aria-hidden="true">▦</span>All assets <span class="side-dot"></span></button>
+    <button type="button" class="side-link" data-sidebar-tab="approvals"><span class="side-icon" aria-hidden="true">◇</span>Permissions</button>
+    <button type="button" class="side-link" data-sidebar-tab="overview"><span class="side-icon" aria-hidden="true">◉</span>Risk summary</button>
+    <button type="button" class="side-link" data-sidebar-tab="evidence"><span class="side-icon" aria-hidden="true">≡</span>Evidence &amp; coverage</button>
+  </nav>
+  <div class="side-group-label">SECURITY CONTROLS</div>
+  <div class="sidebar-note"><span class="note-led"></span><strong>Read-only by design</strong><small>No wallet connection or transaction signing in this public candidate.</small></div>
+  <div class="side-footer">GUARDIAN 360 <span>V3.2</span><small>LIVE READ-ONLY SCANNER</small></div>
+</aside>
+<div id="translatePanel" class="translation-panel" role="dialog" aria-label="Language and translation guidance" hidden>
+<strong>LANGUAGE / TRANSLATION</strong>
+<p>Use your browser’s built-in translation tool to read GUARDIAN 360 in your preferred language.</p>
+<p><b>Chrome:</b> Menu ⋮ → Translate. <b>Safari:</b> Page menu → Translate Website.</p>
+<p>Technical wallet addresses, amounts, chain IDs and contract data must not be translated. Verify transaction details in the original source before signing.</p>
+<button type="button" id="closeTranslatePanel" class="button button-small button-quiet">CLOSE</button>
+</div>
+<header class="wrap" id="top"><nav aria-label="Main navigation">
+  <div class="brand"><div class="mark" aria-hidden="true">G<span>360</span></div><div><div class="brandname">Guardian<span>360</span></div><div class="brandtag">UNIVERSAL BLOCKCHAIN INTELLIGENCE</div></div></div>
+  <div class="nav-right"><button type="button" id="fontToggle" class="button button-small button-quiet accessibility-toggle" aria-label="Increase text size" title="Increase text size">A+</button><button type="button" id="translateHelp" class="button button-small button-quiet accessibility-toggle" aria-label="Translate this page" title="Language / Translate page">🌐 LANGUAGE</button><span class="indicator"><span id="apiLed" class="led off"></span><span id="apiStatus">CHECKING ENGINE</span></span><span class="indicator"><span class="led"></span>SCAN READ ONLY</span><span class="testtag">READ-ONLY MODE</span></div>
+<div class="g360-header-tools"><span class="g360-version">V3.2</span><label class="sr-only" for="themeMode">Colour theme</label><select id="themeMode" aria-label="Colour theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+</nav></header>
+<div class="wrap compact-status" role="note">MULTICHAIN INVENTORY &amp; SECURITY REVIEW <span class="compact-status-right">LIVE DISCOVERY COVERAGE VARIES BY NETWORK</span></div>
+<main class="wrap" id="mainContent">
+<section class="hero" aria-label="Introduction">
+  <div><div class="eyebrow">GUARDIAN 360 / UNIVERSAL BLOCKCHAIN INTELLIGENCE</div><h1>One address.<br><em>Two intelligence cores.</em></h1><p>No Wallet Connection. Just an Address. Discover assets and contract signals across supported networks. We show what was found, what was verified, and what remains unknown.</p></div>
+  <div class="hero-code"><div>SECURITY MODE <strong>DEFAULT_READ_ONLY</strong></div><div>NETWORK SCOPE <strong>USER_SELECTED</strong></div><div>WALLET CONNECT <strong>DISABLED_IN_PUBLIC</strong></div><div>TX SIGNING <strong>DISABLED_IN_PUBLIC</strong></div></div>
+</section>
+<form id="scanForm" class="panel command" novalidate>
+  <div class="panelhead"><span class="paneltitle">SECURITY SCANNER</span><span class="micro">NO SEED PHRASE · NO PRIVATE KEY</span></div>
+  <div class="entryrow">
+    <div class="wallet-control"><label class="fieldlabel" for="wallet">WALLET OR CONTRACT ADDRESS</label><div class="field"><span class="prompt">&gt;</span><input id="wallet" name="wallet" placeholder="0x... (40 hexadecimal characters)" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="42" aria-describedby="walletHint"><button type="button" class="icon-btn" id="pasteWallet" title="Paste wallet address">PASTE</button></div></div>
+    <div class="network" id="networkWrap"><span class="fieldlabel">BLOCKCHAIN NETWORKS <span id="selectedCount">(5 SELECTED)</span></span><button type="button" id="networkTrigger" class="network-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="networkMenu"><span class="network-main"><small>◈</small><b id="networkSummary">5 NETWORKS SELECTED</b></span><span class="chev">⌄</span></button>
+      <div id="networkMenu" class="network-menu" role="dialog" aria-label="Choose blockchain networks" hidden>
+        <div class="menuhead"><span>SELECT NETWORKS</span><span id="optionCount">5/5</span></div>
+        <input type="search" id="chainSearch" class="menusearch" placeholder="SEARCH BY NETWORK / CHAIN ID" aria-label="Search blockchains">
+        <div id="networkOptions" role="group" aria-label="Available network list"></div>
+        <div class="menubottom"><button type="button" id="selectAll" class="button button-small button-quiet">ALL</button><button type="button" id="clearChains" class="button button-small button-quiet">CLEAR</button><button type="button" id="applyChains" class="button button-small button-primary">APPLY ✓</button></div>
+      </div>
+    </div>
+    <div><span class="fieldlabel">SCAN COMMAND</span><button type="submit" id="scanButton" class="button button-primary run"><span id="scanButtonText">EXPLORE  ↗</span></button></div>
+  </div>
+  <div id="error" class="error" role="alert" aria-live="assertive"></div>
+  <div class="commandfoot"><span id="walletHint"><b>ZERO TRUST:</b> public wallet addresses only; MetaMask is not connected during scans</span><span id="scanHint">WAITING FOR INPUT // BSC SELECTED</span></div>
+</form>
+<section id="busyPanel" class="panel busy-panel" hidden role="status" aria-live="polite"><span class="loader" aria-hidden="true"></span><div><strong>LIVE SCAN IN PROGRESS</strong><p>Querying selected networks. Indexers may be incomplete or unavailable.</p></div></section>
+<section id="report" class="report" aria-label="Wallet and contract scan results" hidden>
+  <div class="bar"><div><div class="eyebrow">YOUR SCAN REPORT <span> / </span> <span id="auditScope">-</span></div><div class="micro report-wallet" id="auditAddress"></div></div><div class="toolbar"><button type="button" class="button button-small button-quiet" id="exportJSON">↓ EXPORT JSON</button><button type="button" class="button button-small button-quiet" id="scrollTop">↑ TOP</button></div></div>
+      <div class="tabbar" id="tabbar" role="tablist" aria-label="Intelligence cores and result views">
+        <button type="button" class="tab intelligence-core contract-core" role="tab" id="result-tab-contract" aria-controls="tabcontent" tabindex="-1" data-tab="contract" aria-selected="false"><span class="core-icon" aria-hidden="true">◎</span><span><strong>Contract X-Ray</strong><small>Understand what you invest in.</small></span><span class="core-state" aria-hidden="true"></span></button>
+        <button type="button" class="tab intelligence-core wallet-core" role="tab" id="result-tab-assets" aria-controls="tabcontent" tabindex="0" data-tab="assets" aria-selected="true"><span class="core-icon" aria-hidden="true">▦</span><span><strong>Wallet Intelligence</strong><small>Know what you own.</small></span><span class="core-state" aria-hidden="true"></span></button>
+        <button type="button" class="tab" role="tab" id="result-tab-approvals" aria-controls="tabcontent" tabindex="-1" data-tab="approvals" aria-selected="false">Permissions</button>
+        <button type="button" class="tab" role="tab" id="result-tab-overview" aria-controls="tabcontent" tabindex="-1" data-tab="overview" aria-selected="false">Risk insights</button>
+        <button type="button" class="tab" role="tab" id="result-tab-delegation" aria-controls="tabcontent" tabindex="-1" data-tab="delegation" aria-selected="false">Delegation</button>
+        <button type="button" class="tab" role="tab" id="result-tab-evidence" aria-controls="tabcontent" tabindex="-1" data-tab="evidence" aria-selected="false">Data coverage</button>
+        <button type="button" class="tab" role="tab" id="result-tab-revoke" aria-controls="tabcontent" tabindex="-1" data-tab="revoke" aria-selected="false">Revoke · locked</button>
+      </div>
+  <div id="stats" class="stats"></div>
+  <section id="v3PlainAnswers" class="v3-answers" hidden aria-label="Simple results explained"></section>
+  <div id="networkCoverage" class="network-strip" aria-label="Network discovery coverage"></div>
+  <div class="audit">
+    <section class="panel detail">
+      <div class="detailhead"><div><div class="paneltitle" id="workspaceTitle">Asset intelligence</div><div class="micro" id="workspaceDesc">No scan completed.</div></div><label class="viewfilter" for="resultChain">VIEW CHAIN <select id="resultChain" aria-label="View results by blockchain"></select></label></div>
+      <div id="tabcontent" class="tabcontent" role="tabpanel" aria-labelledby="result-tab-assets" aria-live="polite"></div>
+    </section>
+    <details class="audit-technical"><summary>FORENSIC — evidence details, source trace and independent comparisons</summary><aside class="aside">
+      <section class="panel aside-panel"><div class="eyebrow">[ SYSTEM TRACE / LIVE RESPONSE ]</div><div id="auditLog" class="terminal" aria-live="polite"></div><div class="separate"></div><p class="micro">Browser-side status and scan-scope log; not a trace of individual RPC calls.</p></section>
+      <section class="panel aside-panel"><div class="eyebrow">SCAN BOUNDARIES / SCOPE</div><div class="separate"></div><div class="aboutline"><span>PRIVATE KEY ACCESS</span><b>NONE</b></div><div class="aboutline"><span>WALLET CONNECTION</span><b>DISABLED</b></div><div class="aboutline"><span>TX SIGNATURE</span><b>DISABLED</b></div><div class="aboutline"><span>FULL APPROVAL HISTORY</span><b class="warning-text">NOT GUARANTEED</b></div><div class="aboutline"><span>SAFETY CERTIFICATE</span><b class="danger-text">NOT ISSUED</b></div></section>
+      <section class="panel aside-panel"><div class="eyebrow">EXTERNAL BENCHMARK</div><div class="separate"></div><div id="referenceLinks" class="benchmark-links"></div><p class="micro">Open independent benchmarks using a public address; no wallet connection required.</p></section>
+    </aside></details>
+  </div>
+  <details class="scan-limits"><summary>Scan limitations and important safety notes</summary><div id="warningStrip" class="warning-strip" role="status"></div><p class="micro">Some tokens or old approvals may be omitted when indexer history or RPC data is incomplete. Not finding a token does not prove it is absent.</p></details>
+</section>
+<details class="wrap methodology-disclosure"><summary>Security methodology and independent assurance</summary><p>GUARDIAN 360 provides automated, limited-scope read-only observations. No independent security audit has been completed or certified for this release. There is no wallet safety guarantee. Scan findings are incomplete unless the evidence proves otherwise; never interact with unsolicited tokens or approve a transaction based solely on a ticker.</p><p>An external review, when completed, will be published here with auditor identity, commit hash, scope, date and report link. No audit seal is displayed until independently verifiable.</p></details>
+<section class="panel consent-panel" aria-label="Optional participation analytics">
+  <div><div class="eyebrow">TELEMETRY / PRIVACY CONTROL</div><p>Help measure adoption with optional, privacy-preserving analytics. Wallet addresses, transactions and security findings are not sent to participation analytics.</p></div>
+  <label class="consent-label"><input type="checkbox" id="analyticsConsent"> I CONSENT TO ANONYMOUS USAGE ANALYTICS</label>
+  <span class="micro" id="analyticsStatus">DEFAULT: OFF · You can withdraw consent.</span>
+  <a class="mini-link" href="admin.html">OWNER ANALYTICS ↗</a>
+</section>
+<section class="afterword panel"><div class="eyebrow">ZERO TRUST / OPERATING PRINCIPLES</div><div class="principles"><div><strong>01 / DETECT</strong><p>Separate verified findings from suspicion.</p></div><div><strong>02 / VERIFY</strong><p>Zero approvals discovered does not prove none exist.</p></div><div><strong>03 / PROTECT</strong><p>No signatures or access to funds during scanning.</p></div></div></section>
+</main>
+<footer class="wrap summaryfoot" aria-label="Legal and technical footer">
+ <span class="footer-left">GUARDIAN_360 · V3.2 CONTRACT X-RAY FOUNDATION · READ-ONLY · COVERAGE MAY BE PARTIAL</span>
+ <span class="footer-copyright" translate="no">© 2026 @SpaceAIFinance. All rights reserved.</span>
+ <span class="footer-right">READ ONLY / EVIDENCE FIRST / NEVER OVERCLAIM</span>
+</footer>
+</body>
+</html>

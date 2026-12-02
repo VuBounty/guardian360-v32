@@ -1,0 +1,20 @@
+{
+  "api_origin": "https://guardian360-v32-readonly.onrender.com",
+  "runtime_pin": "V32_PUBLIC_BETA_RC3_7139a9d",
+  "scope": "Public read-only; no completeness or safety certification",
+  "source_commit": "9beb1eba4bbe2fc1972ccc5778e96a213b5b6e45",
+  "source_tree": "c8904a3a90f6de450b5e6d12e514cffe14748227",
+  "static_files": {
+    ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app.js": "3834909f478219c962fe3a012df187f3d837ae9d43c34f41a87d67ae8880a041",
+    "config.js": "fbcd4930619a4a8595d77c89658f4f532f2c4dc512f430a1f67104b128a07ac4",
+    "index.html": "0ce4ad749f95ebba6eaaaa307dbc90706c4698b1d3b866635652d7ee2099420e",
+    "premium_v26.css": "548c38a62404cdefb3c796569dd40b8b49d4dad5c6625c94377363667004d334",
+    "readability.js": "274db18c075f3f94ad1a894ae0a335af11b7165fbaf055c3134be2bdb3e21924",
+    "styles.css": "4097841c5dc96178caac070daf2a1ca1c54173d2516feb4fad65ece1875d051f",
+    "theme_v32.js": "e988e93878c889c57dd075655531b884e4e5cb0144ae77fb0e7a26b383f6cda3",
+    "universal_v3.css": "79c86caeaf468b9e072b9f3b1185cae62c8c58ebc381fdb6d1dc86173e867d09",
+    "visual_v26.css": "15cad523bbc71b27ee05d498e8538ad8bb39d7a96ccd625158e3168ed330ea70"
+  },
+  "version": "v3.2.0-beta.1"
+}
